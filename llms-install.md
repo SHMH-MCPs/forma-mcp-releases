@@ -9,23 +9,31 @@ Install it for them like this. No administrator rights are needed; do not run it
 ## 1. Install (PowerShell)
 
 ```powershell
+$ProgressPreference = "SilentlyContinue"
 $setup = "$env:TEMP\Forma-MCP-Setup.exe"
 Invoke-WebRequest "https://github.com/SHMH-MCPs/forma-mcp-releases/releases/latest/download/Forma-MCP-Setup.exe" -OutFile $setup
-(Start-Process $setup -ArgumentList "--install --no-popup --no-login" -Wait -PassThru).ExitCode   # 0 = installed
-Start-Process $setup -ArgumentList "--login --gui"   # the person signs in once (Microsoft, Google or GitHub)
-Start-Process $setup -ArgumentList "--connect"   # then Autodesk, in the browser
+$p = Start-Process $setup -ArgumentList "--install --no-popup --no-login" -NoNewWindow -PassThru -RedirectStandardOutput "$env:TEMP\Forma-MCP-Setup.out.txt"
+$null = $p.Handle; $p.WaitForExit(); "Exit code: $($p.ExitCode)"   # 0 = installed
+Get-Content "$env:TEMP\Forma-MCP-Setup.out.txt" -Tail 30   # what setup did
+
+# Only if setup said this PC is not signed in: the person signs in once (Microsoft, Google or GitHub)
+Start-Process $setup -ArgumentList "--login --gui"
+# Then Autodesk, in the browser:
+Start-Process $setup -ArgumentList "--connect"
 ```
 
 - The download is the official setup from GitHub (https://github.com/SHMH-MCPs/forma-mcp-releases/releases/latest/download/Forma-MCP-Setup.exe); it verifies what it downloads against the release's SHA256SUMS.txt.
-- Exit code 0: installed (it prints each step; "One more step" means the sign-in). Anything else: show the person the output and stop.
+- Run the lines as they are: setup leaves helper programs running, so `Start-Process -Wait` would never return.
+- Exit code 0: installed (the output lists each step; "One more step" means the sign-in). Anything else: show the person the output and stop.
 - Setup connects the AI assistants it finds on this PC (Claude Desktop and Claude Code) to Autodesk Forma MCP.
 - Other clients need forma-mcp.exe in their MCP settings: forma-mcp --setup show prints the entry.
 - After the sign-in, the person connects Autodesk once: run the setup file with --connect (opens the browser). A hub administrator adds the app's Client ID under Custom integrations once.
 
 ## 2. Sign in
 
-The last command opens a sign-in window: the person signs in once with Microsoft, Google or GitHub. Until then the tools
-answer that the PC is not signed in. Do not type credentials for them.
+If setup says the PC is already signed in, skip this. Otherwise the sign-in command opens a window: the person signs in
+once with Microsoft, Google or GitHub. Until then the tools answer that the PC is not signed in. Do not type credentials
+for them.
 
 ## 3. Restart
 
