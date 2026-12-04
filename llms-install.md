@@ -28,7 +28,7 @@ Start-Process $setup -ArgumentList "--connect"
 - The download is the official setup from GitHub (https://github.com/SHMH-MCPs/forma-mcp-releases/releases/latest/download/Forma-MCP-Setup.exe); it verifies what it downloads against the release's SHA256SUMS.txt.
 - Run the lines as they are: setup leaves helper programs running, so `Start-Process -Wait` would never return.
 - Exit code 0: installed (the output lists each step; "One more step" means the sign-in). Anything else: show the person the output and stop.
-- Setup connects the AI assistants it finds on this PC (Claude Desktop and Claude Code) to Autodesk Forma MCP.
+- Setup connects the AI assistants it finds on this PC (Claude Desktop, Claude Code and Cline) to Autodesk Forma MCP.
 - Other clients need forma-mcp.exe in their MCP settings: forma-mcp --setup show prints the entry.
 - After the sign-in, the person connects Autodesk once: run the setup file with --connect (opens the browser). A hub administrator adds the app's Client ID under Custom integrations once.
 
