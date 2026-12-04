@@ -15,3 +15,13 @@ are off until an administrator switches them on.
 
 This repository holds release files only. Autodesk Forma MCP is made by SHMH-MCPs and is not made, endorsed or supported by
 Autodesk. Autodesk, Autodesk Forma and Autodesk Platform Services are trademarks of Autodesk, Inc.
+
+## Install with an AI agent
+
+Claude Code, Codex, Cursor, Gemini CLI, Cline or any AI assistant that can run commands on your Windows PC can install
+Autodesk Forma MCP for you, unattended and without administrator rights. Paste this into it:
+
+> Install Autodesk Forma MCP on this Windows PC for me, following https://aecomcps.com/install/forma.md. Then tell me what to restart.
+
+The steps it follows are in [llms-install.md](llms-install.md) (also at https://aecomcps.com/install/forma.md). You then
+sign in once in the window that opens and restart your AI assistant.
